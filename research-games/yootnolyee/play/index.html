@@ -7,7 +7,8 @@
 <style>
 html{background:white;color:#111}
 body{margin:0 auto;max-width:1224px;font:14px/1.45 Arial,sans-serif}
-canvas{display:block;max-width:100%;width:100%;height:auto !important;background:#eee}
+.board{width:100%;aspect-ratio:1224 / 648;overflow:hidden}
+canvas{display:block;width:1224px !important;height:648px !important;transform:scale(var(--board-scale,1));transform-origin:top left;background:#eee}
 canvas:focus-visible{outline:2px solid #cb4112;outline-offset:-2px}
 pre{box-sizing:border-box;min-height:9rem;max-height:16rem;overflow:auto;margin:0;padding:.75rem;background:#0c0c0c;color:#eee;white-space:pre-wrap}
 #loading,footer{margin:.75rem}
@@ -16,12 +17,19 @@ footer a{color:inherit}
 </head>
 <body>
 <p id="loading" role="status">Loading YootNolYee…</p>
-<canvas id="canvas" tabindex="0" aria-label="YootNolYee game" oncontextmenu="event.preventDefault()"></canvas>
+<div class="board"><canvas id="canvas" tabindex="0" aria-label="YootNolYee game" oncontextmenu="event.preventDefault()"></canvas></div>
 <pre id="console" lang="ko" tabindex="0" aria-label="Game console"></pre>
 <script>
 'use strict';
 const logs=document.querySelector('#console');
 const canvas=document.querySelector('#canvas');
+const board=canvas.parentElement;
+// Keep the original pixel coordinates; scale only the canvas's presentation.
+function fitBoard(){
+  canvas.style.setProperty('--board-scale',board.clientWidth/1224);
+}
+fitBoard();
+new ResizeObserver(fitBoard).observe(board);
 const loading=document.querySelector('#loading');
 function write(text){
   logs.append(document.createTextNode(String(text)+'\n'));
