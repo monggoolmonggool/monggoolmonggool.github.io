@@ -1,15 +1,18 @@
 'use strict';
 
-function createYootNolYeeSourceViewer(){
+function createYootNolYeeSourceViewer(noteText=''){
   const section=block('section','yoot-source');
   section.setAttribute('aria-label','YootNolYee');
-  section.append(block('p','meta yoot-source-date','Summer 2023'));
+  section.append(block('p','meta yoot-source-date','Started after Fall 2023'));
   const launch=block('p','yoot-source-play');
   const play=node('a','Play YootNolYee');
   const playPath='research-games/yootnolyee/play/';
   play.href=location.protocol==='file:'?'https://monggoolmonggool.github.io/'+playPath:playPath;
   launch.append(play);
   section.append(launch);
+  const note=block('div','yoot-source-note');
+  if(noteText.trim())note.append(render({text:noteText,markdown:true}));
+  section.append(note);
   const heading=node('h2','C++ Source Code');
   section.append(heading);
 
