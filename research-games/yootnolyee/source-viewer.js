@@ -1,0 +1,47 @@
+'use strict';
+
+function createYootNolYeeSourceViewer(){
+  const section=block('section','yoot-source');
+  section.setAttribute('aria-label','YootNolYee');
+  section.append(block('p','meta yoot-source-date','Summer 2023'));
+  const heading=node('h2','C++ Source Code');
+  section.append(heading);
+
+  const tools=block('div','yoot-source-tools');
+  const pick=block('label','yoot-source-pick','File');
+  const select=node('select');
+  for(const file of yootNolYeeSourceFiles){
+    const option=node('option',file.name);
+    option.value=file.name;
+    select.append(option);
+  }
+  select.value='main.cpp';
+  pick.append(select);
+  const links=block('div','yoot-source-links');
+  const github=node('a','View on GitHub');
+  github.href='https://github.com/monggoolmonggool/monggoolmonggool.github.io/tree/main/research-games/yootnolyee/source';
+  github.target='_blank';
+  github.rel='noopener noreferrer';
+  const download=node('a','Download original');
+  links.append(github,download);
+  tools.append(pick,links);
+
+  const frame=block('pre','yoot-source-code');
+  frame.tabIndex=0;
+  const code=node('code');
+  frame.append(code);
+  function showFile(){
+    const file=yootNolYeeSourceFiles.find(item=>item.name===select.value);
+    if(!file)return;
+    code.textContent=file.text;
+    frame.setAttribute('aria-label',file.name);
+    frame.scrollTop=0;
+    frame.scrollLeft=0;
+    download.href='research-games/yootnolyee/source/'+encodeURIComponent(file.name);
+    download.download=file.name;
+  }
+  select.addEventListener('change',showFile);
+  showFile();
+  section.append(tools,frame);
+  return section;
+}
