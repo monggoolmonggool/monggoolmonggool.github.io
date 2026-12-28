@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bross</title>
+<style>
+html{background:#fff;color:#111}
+body{margin:0 auto;max-width:720px;font:14px/1.5 Arial,sans-serif}
+.board{width:100%;aspect-ratio:1;overflow:hidden;background:#0d0d33}
+#surface{position:relative;width:720px;height:720px;transform:scale(var(--game-scale,1));transform-origin:top left}
+canvas{display:block;position:absolute;inset:0;width:720px !important;height:720px !important}
+#canvas:focus-visible{outline:2px solid #99ecd0;outline-offset:-2px}
+#text-layer{pointer-events:none}
+footer,#status{margin:.75rem}
+footer a{color:inherit}
+</style>
+</head>
+<body>
+<p id="status" role="status">Loading Bross…</p>
+<div class="board">
+  <div id="surface">
+    <canvas id="canvas" width="720" height="720" tabindex="0" aria-label="Bross game"></canvas>
+    <canvas id="text-layer" width="720" height="720" aria-hidden="true"></canvas>
+  </div>
+</div>
+<audio id="sound" preload="none"></audio>
+<footer><a href="../../../#research-project/bross">Back to Bross</a></footer>
+<script src="font-widths.js"></script>
+<script src="play.js"></script>
+</body>
+</html>

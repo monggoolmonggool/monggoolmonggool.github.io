@@ -1,12 +1,20 @@
 'use strict';
 
 function createYootNolYeeSourceViewer(noteText=''){
+  return createGameSourceViewer('yootnolyee','YootNolYee',yootNolYeeSourceFiles,noteText,'Started after Fall 2023');
+}
+
+function createBrossSourceViewer(noteText=''){
+  return createGameSourceViewer('bross','Bross',brossSourceFiles,noteText);
+}
+
+function createGameSourceViewer(slug,title,files,noteText,date){
   const section=block('section','yoot-source');
-  section.setAttribute('aria-label','YootNolYee');
-  section.append(block('p','meta yoot-source-date','Started after Fall 2023'));
+  section.setAttribute('aria-label',title);
+  if(date)section.append(block('p','meta yoot-source-date',date));
   const launch=block('p','yoot-source-play');
-  const play=node('a','Play YootNolYee');
-  const playPath='research-games/yootnolyee/play/';
+  const play=node('a','Play '+title);
+  const playPath='research-games/'+slug+'/play/';
   play.href=location.protocol==='file:'?'https://monggoolmonggool.github.io/'+playPath:playPath;
   launch.append(play);
   section.append(launch);
@@ -19,7 +27,7 @@ function createYootNolYeeSourceViewer(noteText=''){
   const tools=block('div','yoot-source-tools');
   const pick=block('label','yoot-source-pick','File');
   const select=node('select');
-  for(const file of yootNolYeeSourceFiles){
+  for(const file of files){
     const option=node('option',file.name);
     option.value=file.name;
     select.append(option);
@@ -28,7 +36,7 @@ function createYootNolYeeSourceViewer(noteText=''){
   pick.append(select);
   const links=block('div','yoot-source-links');
   const github=node('a','View on GitHub');
-  github.href='https://github.com/monggoolmonggool/monggoolmonggool.github.io/tree/main/research-games/yootnolyee/source';
+  github.href='https://github.com/monggoolmonggool/monggoolmonggool.github.io/tree/main/research-games/'+slug+'/source';
   github.target='_blank';
   github.rel='noopener noreferrer';
   const download=node('a','Download original');
@@ -40,13 +48,13 @@ function createYootNolYeeSourceViewer(noteText=''){
   const code=node('code');
   frame.append(code);
   function showFile(){
-    const file=yootNolYeeSourceFiles.find(item=>item.name===select.value);
+    const file=files.find(item=>item.name===select.value);
     if(!file)return;
     code.textContent=file.text;
     frame.setAttribute('aria-label',file.name);
     frame.scrollTop=0;
     frame.scrollLeft=0;
-    download.href='research-games/yootnolyee/source/'+encodeURIComponent(file.name);
+    download.href='research-games/'+slug+'/source/'+encodeURIComponent(file.name);
     download.download=file.name;
   }
   select.addEventListener('change',showFile);
