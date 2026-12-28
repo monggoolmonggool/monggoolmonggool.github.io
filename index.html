@@ -138,7 +138,6 @@ article a{text-decoration:underline;text-underline-offset:.22em}
 }
 @media(max-width:640px){header{margin-top:1.5rem;padding-bottom:.9rem}}
 @media print{header,.back{display:none}main,article{width:100%;margin:0}}
-.site-index{width:min(var(--width),100% - var(--gutter)*2);margin:0 auto 2rem;text-align:right;font-size:.875rem;color:#454545}
 </style>
 <link rel="stylesheet" href="research-games/yootnolyee/source-viewer.css?v=b7666c562c7c">
 <script defer src="site-updates.js?v=1153d79d68bb"></script>
@@ -158,7 +157,6 @@ article a{text-decoration:underline;text-underline-offset:.22em}
 </div>
 </header>
 <main></main>
-<footer class="site-index"><a href="read/">Site index</a></footer>
 <script src="research-games/yootnolyee/source-data.js"></script>
 <script src="research-games/bross/source-data.js"></script>
 <script src="research-games/yootnolyee/source-viewer.js?v=ba4ff99039d2"></script>
@@ -609,8 +607,6 @@ function show(){
   if(photoTarget)photoTarget.scrollIntoView({block:'center'});
   else window.scrollTo(0,0);
 }
-const siteIndex=document.querySelector('.site-index a');
-if(siteIndex&&location.protocol==='file:')siteIndex.href='https://monggoolmonggool.github.io/read/';
 window.addEventListener('hashchange',show);
 show();
 </script>

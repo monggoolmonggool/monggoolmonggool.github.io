@@ -131,6 +131,5 @@ article a{text-decoration:underline;text-underline-offset:.22em}
 }
 @media(max-width:640px){header{margin-top:1.5rem;padding-bottom:.9rem}}
 @media print{header,.back{display:none}main,article{width:100%;margin:0}}
-.site-index{width:min(var(--width),100% - var(--gutter)*2);margin:0 auto 2rem;text-align:right;font-size:.875rem;color:#454545}
 
 .reading-header nav{display:flex}
