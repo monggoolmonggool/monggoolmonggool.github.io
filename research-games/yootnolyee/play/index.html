@@ -17,7 +17,7 @@ footer a{color:inherit}
 <body>
 <p id="loading" role="status">Loading YootNolYee…</p>
 <canvas id="canvas" tabindex="0" aria-label="YootNolYee game" oncontextmenu="event.preventDefault()"></canvas>
-<pre id="console" tabindex="0" aria-label="Game console"></pre>
+<pre id="console" lang="ko" tabindex="0" aria-label="Game console"></pre>
 <script>
 'use strict';
 const logs=document.querySelector('#console');
@@ -35,6 +35,11 @@ var Module={
   onAbort(){loading.hidden=false;loading.textContent='The original game could not start.'}
 };
 canvas.addEventListener('pointerdown',()=>canvas.focus());
+
+// Keep keyboard navigation in the browser while GLUT handles the game's spacebar.
+window.addEventListener('keydown', event=>{
+  if(event.key==='Tab' || event.key==='Enter') event.stopImmediatePropagation();
+}, true);
 </script>
 <footer><a href="../../../#research-project/yootnolyee">Back to YootNolYee</a></footer>
 <script src="yootnolyee.js"></script>
