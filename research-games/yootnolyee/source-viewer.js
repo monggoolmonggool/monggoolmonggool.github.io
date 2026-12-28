@@ -5,7 +5,7 @@ function createYootNolYeeSourceViewer(noteText=''){
 }
 
 function createBrossSourceViewer(noteText=''){
-  return createGameSourceViewer('bross','Bross',brossSourceFiles,noteText);
+  return createGameSourceViewer('bross','Bross',brossSourceFiles,noteText,'Fall 2023');
 }
 
 function createGameSourceViewer(slug,title,files,noteText,date){
