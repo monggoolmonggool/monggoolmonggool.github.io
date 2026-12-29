@@ -29,9 +29,21 @@ article blockquote{border-left:2px solid #111;padding-left:1.25em}
 article code,article pre{white-space:pre-wrap;font-size:.89em}
 article a{text-decoration:underline;text-underline-offset:.22em}
 .profile{--portrait-width:clamp(6rem,22vw,13rem);display:grid;justify-items:center;gap:1.35rem}
-.portrait{width:var(--portrait-width);margin:0}
+.portrait{position:relative;width:var(--portrait-width);margin:0}
 .portrait img{display:block;width:100%;height:auto}
 .portrait figcaption{margin-top:.7rem;text-align:center;font-size:1rem;font-weight:500;line-height:1.45}
+.photo-trigger{list-style:none;cursor:pointer}
+.photo-trigger::-webkit-details-marker{display:none}
+.photo-trigger:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.portrait-switch .photo-trigger:hover{text-decoration:underline;text-underline-offset:.2em}
+.portrait:has(.portrait-switch[open]) .portrait-current{visibility:hidden}
+.portrait-switch img{position:absolute;top:0;left:0}
+.life-top{align-items:flex-start}
+.trajectory-profile{position:relative;margin-block-start:.3rem;font-size:.875rem;color:#454545}
+.trajectory-profile .photo-trigger{text-decoration:underline;text-underline-offset:.22em}
+.trajectory-profile img{display:block;width:5.25rem;height:auto}
+.trajectory-profile[open] .photo-trigger{position:absolute;inset:0}
+.trajectory-profile[open] .photo-trigger span{visibility:hidden}
 .profile-copy{width:min(100%,43rem)}
 .profile article{text-align:center;line-height:1.9;font-size:clamp(1.075rem,1.8vw,1.32rem);letter-spacing:-.032em}
 .profile article>:last-child{margin-bottom:0}
