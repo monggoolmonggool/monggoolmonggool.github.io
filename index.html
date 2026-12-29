@@ -46,10 +46,13 @@ article a{text-decoration:underline;text-underline-offset:.22em}
 .portrait:has(.portrait-switch[open]) .portrait-current{visibility:hidden}
 .portrait-switch img{position:absolute;top:0;left:0}
 .life-top{align-items:flex-start}
-.trajectory-profile{position:relative;margin-block-start:.3rem;font-size:.875rem;color:#454545}
+.trajectory-profile{--photo-width:6.5rem;position:relative;margin-block-start:.3rem;font-size:.875rem;color:#454545}
 .trajectory-profile .photo-trigger{text-decoration:underline;text-underline-offset:.22em}
-.trajectory-profile img{display:block;width:6.5rem;height:auto}
-.trajectory-profile[open] .photo-trigger{position:absolute;inset:0}
+.trajectory-profile img,.trajectory-profile[open] .photo-trigger::after{position:absolute;inset-block-start:0;inset-inline-end:0;width:var(--photo-width)}
+.trajectory-profile img{display:block;height:auto}
+.trajectory-profile[open] .photo-trigger::after{content:"";aspect-ratio:413/531;z-index:1}
+.trajectory-profile[open] .photo-trigger:focus-visible{outline:0}
+.trajectory-profile[open] .photo-trigger:focus-visible::after{outline:2px solid var(--accent);outline-offset:4px}
 .trajectory-profile[open] .photo-trigger span{visibility:hidden}
 .profile-copy{width:min(100%,43rem)}
 .profile article{text-align:center;line-height:1.9;font-size:clamp(1.075rem,1.8vw,1.32rem);letter-spacing:-.032em}
@@ -133,6 +136,7 @@ article a{text-decoration:underline;text-underline-offset:.22em}
 }
 @media(max-width:58rem){header{gap:.5rem 1.5rem}}
 @media(max-width:45rem){
+  .trajectory-profile img,.trajectory-profile[open] .photo-trigger::after{inset-block-start:-2.5rem}
   .navigation{width:100%}
   .compact{display:flex;align-items:center;justify-content:space-between}
   .compact a{border-bottom:3px solid var(--accent)}
