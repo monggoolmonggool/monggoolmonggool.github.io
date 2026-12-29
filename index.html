@@ -436,7 +436,9 @@ function showBystander(root,key,entry,detailId){
   if(writing){
     document.title='Writing · Bystander';
     if(!model.bystanderWriting.length)list.append(node('p','Coming Soon'));
-    for(const doc of model.bystanderWriting)list.append(listEntry(doc,'#bystander/writing'));
+    const posts=[...model.bystanderWriting].reverse();
+    posts.sort((a,b)=>(b.date??'').localeCompare(a.date??''));
+    for(const doc of posts)list.append(listEntry(doc,'#bystander/writing'));
   }else{
     let photoOffset=0;
     for(const doc of model.bystander){
