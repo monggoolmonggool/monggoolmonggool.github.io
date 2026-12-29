@@ -84,7 +84,7 @@ article a{text-decoration:underline;text-underline-offset:.22em}
   display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:var(--listening-gap);
   width:100%;padding-inline:var(--music-inset)
 }
-.music-listening img{display:block;width:100%;height:auto}
+.music-listening img{display:block;width:100%;height:auto;aspect-ratio:1080/1547;object-fit:contain;object-position:center}
 .music-layout{--music-gap:clamp(1.5rem,4vw,3.5rem);display:grid;grid-template-columns:minmax(0,1fr) clamp(12rem,24vw,17rem);align-items:start;gap:var(--music-gap) calc(var(--music-gap) - var(--music-inset) - var(--music-inset));padding-inline:var(--music-inset)}
 .music-portrait{margin:0}
 .music-portrait img{display:block;width:100%;height:auto}
