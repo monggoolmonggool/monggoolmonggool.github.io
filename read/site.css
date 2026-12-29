@@ -66,11 +66,10 @@ article a{text-decoration:underline;text-underline-offset:.22em}
 .section-links [aria-current]::after{height:2px}
 .music-listening{
   --listening-gap:clamp(.375rem,1.2vw,1rem);
-  --listening-image-height:max(3rem,calc((100svh - 2 * clamp(2rem,7vh,5rem) - 12rem - var(--listening-gap)) / 2));
-  display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-items:start;gap:var(--listening-gap);
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:var(--listening-gap);
   width:100%;padding-inline:var(--music-inset)
 }
-.music-listening img{display:block;width:100%;height:auto;max-height:var(--listening-image-height);object-fit:contain;object-position:top center}
+.music-listening img{display:block;width:100%;height:auto}
 .music-layout{--music-gap:clamp(1.5rem,4vw,3.5rem);display:grid;grid-template-columns:minmax(0,1fr) clamp(12rem,24vw,17rem);align-items:start;gap:var(--music-gap) calc(var(--music-gap) - var(--music-inset) - var(--music-inset));padding-inline:var(--music-inset)}
 .music-portrait{margin:0}
 .music-portrait img{display:block;width:100%;height:auto}
