@@ -77,6 +77,13 @@ article a{text-decoration:underline;text-underline-offset:.22em}
 .research-top,.failure-top,.bystander-top{display:block}
 .research-top+.entries article{font-size:inherit;line-height:inherit}
 .research-intro{margin:0}
+.entries:has(.research-log),.research-log{width:100%}
+.research-log section{width:min(100%,48rem);margin-inline:auto}
+.research-log h2{text-align:center;font-size:1.375rem;line-height:1.35;letter-spacing:-.035em;font-weight:600;margin:0 0 2rem}
+.research-log section+section{margin-top:3rem}
+.research-log h3{font-size:1rem;font-weight:500;margin:0 0 .75rem}
+.research-log img{display:block;width:100%;height:auto}
+.research-log p{margin:1.25rem 0 0}
 .section-links{display:flex;gap:1.75rem;margin-top:.9rem}
 .section-links [aria-current]::after{height:2px}
 .music-listening{
