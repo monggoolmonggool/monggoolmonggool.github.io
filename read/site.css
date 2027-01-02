@@ -30,7 +30,7 @@ article code,article pre{white-space:pre-wrap;font-size:.89em}
 article a{text-decoration:underline;text-underline-offset:.22em}
 .profile{--portrait-width:clamp(6rem,22vw,13rem);display:grid;justify-items:center;gap:1.35rem}
 .portrait{position:relative;width:var(--portrait-width);margin:0}
-.portrait img{display:block;width:100%;height:auto;aspect-ratio:413/531;object-fit:cover;object-position:center}
+.portrait img{display:block;width:100%;height:auto}
 .portrait figcaption{margin-top:.7rem;text-align:center;font-size:1rem;font-weight:500;line-height:1.45}
 .photo-trigger{list-style:none;cursor:pointer}
 .photo-trigger::-webkit-details-marker{display:none}
