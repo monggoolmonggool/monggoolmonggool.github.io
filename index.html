@@ -216,7 +216,11 @@ function inline(parent,str){
     else if(part.startsWith('*'))parent.append(node('em',part.slice(1,-1)));
     else if(part.startsWith('[')){
       const cut=part.indexOf(']('),a=node('a',part.slice(1,cut));
-      a.href=part.slice(cut+2,-1);a.rel='noopener noreferrer';parent.append(a);
+      const href=part.slice(cut+2,-1);
+      a.href=href;
+      if(href.startsWith('https://hdlbits.01xz.net/'))a.target='_blank';
+      a.rel='noopener noreferrer';
+      parent.append(a);
     }else parent.append(node('code',part.slice(1,-1)));
   });
 }
