@@ -112,7 +112,6 @@ article a{text-decoration:underline;text-underline-offset:.22em}
 .slide-controls button:disabled{opacity:.34;cursor:default}
 .slide-controls select{font:inherit;color:inherit;background:#fff;border:1px solid #bcbcbc;border-radius:0;min-height:34px;padding:.25rem .4rem}
 .slide-toolbar .entry-link{text-decoration:underline;margin:0;line-height:2.5}
-.slide-toolbar .entry-link:first-of-type{margin-inline:auto}
 .slide-toolbar .entry-link:last-child{margin-inline-start:auto;text-align:right}
 .slide-image{display:block;width:100%;height:auto;background:#fff;border:1px solid #dedede}
 .report-viewer{max-width:48rem;margin:1.35rem auto 0}
@@ -491,13 +490,9 @@ function pdfViewer(d){
   }
   const total=node('span','/ '+d.pages);
   controls.append(previous,picker,total,next);
-  const pdf=block('a','entry-link','Open preview PDF');
-  pdf.href=d.pdf+'?v=preview5';
-  pdf.target='_blank';
-  pdf.rel='noopener noreferrer';
   const contact=block('a','entry-link','Contact me for the full PDF');
   contact.href='mailto:'+model.contactEmail+'?subject='+encodeURIComponent('Full PDF request: '+d.title);
-  toolbar.append(controls,pdf,contact);
+  toolbar.append(controls,contact);
   const image=block('img','slide-image');
   image.width=d.imageWidth??1920;
   image.height=d.imageHeight??1080;
@@ -525,7 +520,7 @@ function pdfViewer(d){
       setPage(page+(e.key==='ArrowLeft'?-1:1));
     }
   });
-  image.addEventListener('error',()=>{status.textContent=pageLabel+' unavailable. Open the preview PDF to continue reading.'});
+  image.addEventListener('error',()=>{status.textContent=pageLabel+' unavailable. Please try again later.'});
   setPage(1);
   return viewer;
 }
