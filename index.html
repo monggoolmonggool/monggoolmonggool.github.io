@@ -472,7 +472,6 @@ function pdfViewer(d){
   const isReport=d.kind==='report';
   const pageLabel=isReport?'Page':'Slide';
   const pageDirectory=isReport?d.pageImages:d.slides;
-  const pageDigits=Math.max(2,String(d.pages).length);
   const viewer=block('section',isReport?'slide-viewer report-viewer':'slide-viewer');
   viewer.setAttribute('aria-label',isReport?'Report pages':'Presentation slides');
   viewer.tabIndex=0;
@@ -500,15 +499,23 @@ function pdfViewer(d){
   status.setAttribute('role','status');
   status.setAttribute('aria-live','polite');
   viewer.append(toolbar,image,status);
+  image.src=pageDirectory+'/'+pageLabel.toLowerCase()+'-01.png';
+  bindPageControls(viewer,previous,next,picker,image,status,pageLabel);
+  return viewer;
+}
+function bindPageControls(viewer,previous,next,picker,image,status,pageLabel){
+  const firstPage=image.getAttribute('src');
+  const pageCount=picker.children.length;
+  const pageDigits=Math.max(2,String(pageCount).length);
   let page=1;
   function setPage(number){
-    page=Math.min(d.pages,Math.max(1,number));
+    page=Math.min(pageCount,Math.max(1,number));
     picker.value=String(page);
     previous.disabled=page===1;
-    next.disabled=page===d.pages;
-    image.alt=pageLabel+' '+page+' of '+d.pages;
+    next.disabled=page===pageCount;
+    image.alt=pageLabel+' '+page+' of '+pageCount;
     status.textContent=image.alt;
-    image.src=pageDirectory+'/'+pageLabel.toLowerCase()+'-'+String(page).padStart(pageDigits,'0')+'.png';
+    image.src=firstPage.replace(/\d+\.png$/,String(page).padStart(pageDigits,'0')+'.png');
   }
   previous.addEventListener('click',()=>setPage(page-1));
   next.addEventListener('click',()=>setPage(page+1));
@@ -522,7 +529,6 @@ function pdfViewer(d){
   });
   image.addEventListener('error',()=>{status.textContent=pageLabel+' unavailable. Please try again later.'});
   setPage(1);
-  return viewer;
 }
 function musicLayout(entries,photo){
   const layout=block('div','music-layout');

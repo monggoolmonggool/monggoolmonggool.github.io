@@ -16,6 +16,40 @@
 <a href="../../../read/music/">Music</a>
 <a href="../../../read/failure/">Failure</a>
 </nav></header>
-<main><div class="presentation-detail"><a class="back" href="../../../read/research-project/">Back to Research &amp; Project</a><h1>Architecture and Circuit Perspectives for Energy-Efficient FC-DNN Acceleration</h1><div class="meta">2026-07-10</div><section class="slide-viewer" aria-label="Presentation slides"><div class="slide-toolbar"><a class="entry-link" href="mailto:dlcksthf724@snu.ac.kr?subject=Full%20PDF%20request%3A%20Architecture%20and%20Circuit%20Perspectives%20for%20Energy-Efficient%20FC-DNN%20Acceleration">Contact me for the full PDF</a></div><img class="slide-image" width="1920" height="1080" alt="Slide 1 of 5" src="../../../research-presentations/2026-07-10/slide-01.png"><p class="meta slide-status" role="status" aria-live="polite">Slide 1 of 5</p></section></div></main>
+<main><div class="presentation-detail"><a class="back" href="../../../read/research-project/">Back to Research &amp; Project</a><h1>Architecture and Circuit Perspectives for Energy-Efficient FC-DNN Acceleration</h1><div class="meta">2026-07-10</div><section class="slide-viewer" aria-label="Presentation slides" tabindex="0"><div class="slide-toolbar"><div class="slide-controls"><button type="button" disabled="">Previous</button><select aria-label="Slide number"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select><span>/ 5</span><button type="button">Next</button></div><a class="entry-link" href="mailto:dlcksthf724@snu.ac.kr?subject=Full%20PDF%20request%3A%20Architecture%20and%20Circuit%20Perspectives%20for%20Energy-Efficient%20FC-DNN%20Acceleration">Contact me for the full PDF</a></div><img class="slide-image" width="1920" height="1080" src="../../../research-presentations/2026-07-10/slide-01.png" alt="Slide 1 of 5"><p class="meta slide-status" role="status" aria-live="polite">Slide 1 of 5</p></section></div></main>
+<script>
+function bindPageControls(viewer,previous,next,picker,image,status,pageLabel){
+  const firstPage=image.getAttribute('src');
+  const pageCount=picker.children.length;
+  const pageDigits=Math.max(2,String(pageCount).length);
+  let page=1;
+  function setPage(number){
+    page=Math.min(pageCount,Math.max(1,number));
+    picker.value=String(page);
+    previous.disabled=page===1;
+    next.disabled=page===pageCount;
+    image.alt=pageLabel+' '+page+' of '+pageCount;
+    status.textContent=image.alt;
+    image.src=firstPage.replace(/\d+\.png$/,String(page).padStart(pageDigits,'0')+'.png');
+  }
+  previous.addEventListener('click',()=>setPage(page-1));
+  next.addEventListener('click',()=>setPage(page+1));
+  picker.addEventListener('change',()=>setPage(Number(picker.value)));
+  viewer.addEventListener('keydown',e=>{
+    if(e.target===picker||e.altKey||e.ctrlKey||e.metaKey)return;
+    if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+      e.preventDefault();
+      setPage(page+(e.key==='ArrowLeft'?-1:1));
+    }
+  });
+  image.addEventListener('error',()=>{status.textContent=pageLabel+' unavailable. Please try again later.'});
+  setPage(1);
+}
+const viewer = document.querySelector(".slide-viewer");
+const [previous, next] = viewer.querySelectorAll(".slide-controls button");
+bindPageControls(viewer, previous, next, viewer.querySelector("select"),
+  viewer.querySelector(".slide-image"), viewer.querySelector(".slide-status"),
+  viewer.classList.contains("report-viewer") ? "Page" : "Slide");
+</script>
 </body>
 </html>
