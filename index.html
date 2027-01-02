@@ -114,6 +114,7 @@ article a{text-decoration:underline;text-underline-offset:.22em}
 .slide-toolbar .entry-link{text-decoration:underline;margin:0;line-height:2.5}
 .slide-image{display:block;width:100%;height:auto;background:#fff;border:1px solid #dedede}
 .report-viewer{max-width:48rem;margin:1.35rem auto 0}
+.report-contact{display:block;width:fit-content;margin:0 0 1rem;color:var(--text);font-size:1rem}
 .slide-status{margin:.6rem 0 0}
 .slide-viewer:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
 .bystander-feed,.bystander-top,.failure-entries,.failure-top{max-width:43rem}
@@ -495,7 +496,11 @@ function pdfViewer(d){
   pdf.rel='noopener noreferrer';
   const contact=block('a','entry-link','Contact me for the full PDF');
   contact.href='mailto:'+model.contactEmail+'?subject='+encodeURIComponent('Full PDF request: '+d.title);
-  toolbar.append(controls,pdf,contact);
+  toolbar.append(controls,pdf);
+  if(isReport){
+    contact.className='entry-link report-contact';
+    viewer.append(contact);
+  }else toolbar.append(contact);
   const image=block('img','slide-image');
   image.width=d.imageWidth??1920;
   image.height=d.imageHeight??1080;
